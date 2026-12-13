@@ -1,0 +1,16 @@
+name: Offline review
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check synthetic collection
+        run: |
+          mkdir -p .build
+          python3 build_review.py .build/check.html
+          node cleanup_tests.js .build/check.html

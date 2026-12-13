@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family review • GO Reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#173442;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:28px}header{background:#103343;color:white;padding:24px 30px;border-radius:18px}h1{font-size:31px;margin:4px 0 10px}header b{letter-spacing:2px;color:#84ddcd;font-size:12px}
+#counts,nav,.controls,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#counts span{background:#214957;padding:7px 12px;border-radius:8px}
+button,select,input{font:inherit;color:inherit;border:1px solid #bfced2;background:white;border-radius:8px;padding:8px 11px;max-width:100%}button,summary{cursor:pointer;font-weight:550}button:hover{background:#e3f5ef}.primary{background:#07665e;color:white}.primary:hover{background:#09544f}
+p{margin:8px 0}.controls{margin:17px 0 10px}details{margin:12px 0}nav{position:sticky;top:0;background:#f3f6f6;padding:12px 0;border-bottom:1px solid #cddbdc}
+#summary{margin-left:auto}article{background:white;border-radius:12px;margin:9px auto;display:grid;grid-template-columns:1.15fr .6fr 2fr auto;gap:18px;align-items:center;padding:17px}small{display:block;color:#506875;font-size:13px}strong{font-size:17px}article b{color:#006355}article[data-result^=Cleanup] b{color:#a23716}article[data-result*=eview] b,#message{color:#914607}article button{display:block;width:100%;font-size:13px;margin:4px auto}footer{justify-content:center}a{color:#086861}dialog{border:none;border-radius:18px;padding:24px;width:540px;max-width:95vw;color:inherit}dialog::backdrop{background:#18394477}label{display:block;margin:8px 0}label input{width:100%}.fields{display:flex;gap:10px}pre{white-space:pre-wrap}#message:empty{display:none}
+@media(max-width:780px){main{padding:12px}nav{position:static}article{grid-template-columns:1fr 1fr}article div:nth-child(n+3){grid-column:1/-1}}
+#settings{padding:12px 16px;background:white;border-radius:12px}#settings label{flex:1}textarea{display:block;padding:8px;width:100%;height:85px;border:1px solid #bfced2;border-radius:7px;font:inherit}#settings input[type=checkbox]{width:auto}#matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));max-height:260px;overflow:auto}#profileStatus{color:#805008}article[data-result="Mirror review"] b{color:#5849a8}@media(max-width:700px){#settings .fields{display:block}}
+</style>
+<main><header><b>GO READER　 /　OFFLINE INVENTORY</b><h1>Family review</h1><div id="counts"></div><p id="scope"></p></header>
+<div class="controls"><button class="primary" id="load">Open scan files</button><button id="add">Add region or batch</button><input hidden id="files" type="file" multiple accept=".csv,.json"><button id="save">Save full review CSV</button><button id="shortlist">Export candidates</button></div>
+<details id="settings"><summary>Collection preferences &amp; Lucky Pokédex</summary>
+<div class="fields"><label>Best-copy IV cutoff (points out of 45)<input type="number" min="1" max="45" id="minIV"></label><label>Trade spares per special family<input id="spares" type="number" min="0" max="20"></label></div>
+<label>Regional species available where you live<textarea id="local" placeholder="Species names or numbers"></textarea></label>
+<small>Regional species are protected by default. Only list species here when all their forms are local. For one form, use the Local flag on that copy. No location access is needed.</small>
+<label><input type="checkbox" id="raids"> Check raid potential</label>
+<p>Enter names or National Dex numbers separated by commas or lines. Use the watchlist for new releases. A watchlist entry stays active even if you already have its Lucky.</p>
+<div class="fields"><label>Mirror watchlist<textarea id="watch"></textarea></label><label>Registered Lucky entries<textarea id="registered"></textarea></label><label>Missing Lucky entries<textarea id="missing"></textarea></label></div>
+<div id="suggestions" hidden><p>Captured text matches are unconfirmed. Check each against your Lucky Pokédex before adding. Numbers alone can also appear on locked tiles.</p><div id="matches"></div><button id="accept">Add checked to registered</button> <button id="wanted">Add checked to missing</button></div>
+<label><input type="checkbox" id="complete"> My registered list covers the entire Lucky Pokédex. Treat all other entries as missing.</label>
+<label><input type="checkbox" id="pvp"> Include PvP league checks when comparing copies</label>
+<div class="controls"><button class="primary" id="apply">Apply to review</button><button id="profileSave">Save preferences</button><button id="profileLoad">Load preferences</button><input type="file" id="profile" hidden accept=".json"></div>
+<small>Apply recalculates this page. Save preferences to reuse these lists in another review. Verified Lucky copies in the inventory also count as registered.</small>
+<p id="profileStatus" role="status"></p></details>
+<small id="source"></small><p id="message" role="status"></p>
+<details><summary>How to review a collection</summary>
+<p>Use one storage snapshot. Open GO Reader session CSVs, review CSVs or appraisal JSON files. Add each region once. Keep game searches disjoint and collect every evolution before judging coverage. Repeat, Trade and Remote Trade rows are counted separately and hidden by default. Traded means a past trade.</p>
+<p>Open Edit to verify species, CP, IVs and tags. Enter a form as part of the species, such as Alolan Vulpix. Use the form field for regional patterns or colors. Enter matching design names across an event family. Tag eligible spares Tradable only after checking. Use No evolution for a locked form. Save the full CSV to retain edits before leaving.</p>
+<p>All perfects, zeros, favorites and protected flags stay. The best measured copies meeting your cutoff stay unless perfect finals cover that ordinary line. A battle-worthy 98% can merit review until the relevant finals each have multiple perfects. Special variants get one per reachable stage and your chosen number of eligible family spares. Confirm exact designs, moves and tag coverage in game.</p>
+<p>PvP checks are optional and off by default. Battle estimates use an offline <a href="https://github.com/pvpoke/pvpoke">PvPoke</a> snapshot and <a href="https://pogoapi.net/">PoGo API</a> move data. Great and Ultra League screens use the top 150 species and top 100 IV spreads by estimated stat product through level 50. Master League checks the top 100 with 98%+ IVs. Raid screening estimates same-type move cycles for high Attack copies. It does not simulate bosses, current moves, level restrictions on evolutions or team needs.</p>
+<details><summary>PvPoke and PokéAPI notices</summary><pre>LICENSE_TEXT</pre></details></details>
+<nav><input id="search" type="search" placeholder="Species, number, CP or tag" aria-label="Search"><select id="region" aria-label="Region"><option value="">All regions</option></select><select id="action" aria-label="Recommendation"><option value="">All except trade tags</option><option>Cleanup candidate</option><option>Battle review</option><option>Mirror review</option><option>Review</option><option>Keep</option><option>Trade reserve</option><option>Trade tagged</option><option>Needs verification</option><option>Repeat</option></select><button id="reset">Clear filters</button><span id="summary"></span></nav>
+<p id="family"></p><section id="list"></section><footer><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></footer>
+</main>
+<dialog id="editor"><form id="fields"><strong>Verify this copy</strong><div class="fields"><label>Species or Dex number<input name="species" required></label><label>CP<input name="cp" type="number" min="10" max="99999" required></label></div>
+<div class="fields"><label>Attack<input name="a" type="number" required min="0" max="15"></label><label>Defense<input name="d" type="number" required min="0" max="15"></label><label>HP<input name="h" type="number" required min="0" max="15"></label></div>
+<label>Flags and game tags, comma separated<input name="traits"></label><small>Favorite, Lucky, Shiny, Background, Costume, Rare, Raid, PvP, Legacy, Trade, Remote Trade, Traded, Tradable, No evolution</small>
+<label>Regional pattern or color<input name="form"></label><label>Exact event or variant<input name="variant"></label><label>Moves, comma separated<input name="moves"></label>
+<p id="warning"></p><button class="primary">Confirm and recalculate</button> <button type="button" id="repeat">Mark repeat</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+<script>const reference=REFERENCE_DATA
+const initial=INITIAL_CSV
+const capturedDex=[]
+/*ENGINE*/
+/*UI*/
+</script></html>

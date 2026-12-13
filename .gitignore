@@ -1,0 +1,28 @@
+# Private captures, local configuration, reports and exports
+Inventory/
+Samples/
+*.csv
+*.json
+*.html
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mov
+*.mp4
+*.zip
+*.log
+.env*
+*.key
+*.pem
+*.p12
+*.mobileprovision
+# Only reviewed reference files, sample data and template are source
+!/data/battle.json
+!/data/pokemon_species.csv
+!/examples/demo.csv
+!/cleanup.html
+.build/
+*.app/
+.DS_Store
+__pycache__/
